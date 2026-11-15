@@ -1018,7 +1018,7 @@ function heroMotion(t){hU.forEach(function(e,i){var k=seg(t,i*.04,.45+i*.04);e.s
 $('slt').innerHTML=SL.map(function(c){return '<div class="cd'+(c.dk?' dk':'')+'" style="background:'+c.bg+'"><span class="k">'+T(c.k)+'</span>'+c.il()+'<div class="t"><b>'+T(c.b)+'</b><small>'+T(c.s)+'</small></div></div>'}).join('');
 var slt=$('slt'),slI=0,slAuto;
 function slTo(i){var cds=slt.children;slI=(i+cds.length)%cds.length;var c=cds[slI];slt.scrollTo({left:c.offsetLeft-slt.offsetLeft-(rtl()?(slt.clientWidth-c.offsetWidth):0)+ (rtl()?0:0),behavior:reduce?'auto':'smooth'});slUi()}
-function slUi(){var n=slt.children.length;$('slc').textContent=String(slI+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');var b=$('slbar');b.style.width=(100/n)+'%';b.style.insetInlineStart=(slI*100/n)+'%'}
+function slUi(){var n=slt.children.length,ar=rtl();$('sln').textContent=ar?'←':'→';$('slp').textContent=ar?'→':'←';$('sln').setAttribute('aria-label',ar?'التالي':'Next');$('slp').setAttribute('aria-label',ar?'السابق':'Previous');$('slc').textContent=String(slI+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');var b=$('slbar');b.style.width=(100/n)+'%';b.style.insetInlineStart=(slI*100/n)+'%'}
 function slNear(){var best=0,bd=1e9,r=slt.getBoundingClientRect();[].forEach.call(slt.children,function(c,i){var cr=c.getBoundingClientRect(),dd=Math.abs((rtl()?r.right-cr.right:cr.left-r.left));if(dd<bd){bd=dd;best=i}});slI=best;slUi()}
 $('sln').onclick=function(){slTo(slI+1);slStop()};$('slp').onclick=function(){slTo(slI-1);slStop()};
 slt.addEventListener('scroll',function(){clearTimeout(slt._t);slt._t=setTimeout(slNear,80)},{passive:true});
@@ -1308,7 +1308,7 @@ var ticking=false;function sLoop(){var d=scrollY-sy;sy=(reduce||Math.abs(d)<.4)?
 function onS(){if(!ticking){ticking=true;requestAnimationFrame(sLoop)}}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',function(){refresh();frame()});
 
-function setLang(l){html.lang=l;if($('cvp').classList.contains('on'))setTimeout(cvBuild,0);html.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'أحمد النفيعي':'Ahmad Alnufaie';try{localStorage.setItem('aa15-lang',l)}catch(e){}if(typeof BASE!=='undefined'&&BASE){try{var np=l==='en'?BASE+'en/':BASE;if(location.pathname!==np)history.replaceState(null,'',np+location.search+location.hash)}catch(e){}}refresh();frame()}
+function setLang(l){html.lang=l;if($('cvp').classList.contains('on'))setTimeout(cvBuild,0);html.dir=l==='ar'?'rtl':'ltr';if(typeof slUi==='function')setTimeout(function(){try{slUi()}catch(e){}},0);document.title=l==='ar'?'أحمد النفيعي':'Ahmad Alnufaie';try{localStorage.setItem('aa15-lang',l)}catch(e){}if(typeof BASE!=='undefined'&&BASE){try{var np=l==='en'?BASE+'en/':BASE;if(location.pathname!==np)history.replaceState(null,'',np+location.search+location.hash)}catch(e){}}refresh();frame()}
 $('langBtn').onclick=function(){setLang(html.lang==='ar'?'en':'ar');mClose()};
 var BASE=(document.querySelector('meta[name="site-base"]')||{}).content;var L='ar';try{L=localStorage.getItem('aa15-lang')||'ar'}catch(e){}if(BASE){L=location.pathname.indexOf(BASE+'en')===0?'en':'ar'}
 html.classList.remove('nojs');setLang(L);
