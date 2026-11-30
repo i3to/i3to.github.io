@@ -871,7 +871,7 @@ var P=[
   role:['I oversaw the platform\'s design in Arabic and English, across every screen size, from first concept to a final round ready for development.','أشرفت على تصميم المنصة بالعربية والإنجليزية، وعلى كل المقاسات، من الفكرة الأولى حتى جولة أخيرة جاهزة للتطوير.'],
   tags:[['Oversight','الإشراف'],['Bilingual','لغتان'],['Responsive','كل المقاسات']]}];
 var FLOW=[
- {h:['Understand','نفهم'],p:['We align stakeholders and the team on the problem and the goal before design begins.','نوائم أصحاب المصلحة والفريق على المشكلة والهدف قبل أي تصميم.'],ic:icU()},
+ {h:['Understand','نفهم'],p:['We align stakeholders and the team on the problem and the goal before design begins.','نوحّد فهم أصحاب المصلحة والفريق للمشكلة والهدف قبل بدء التصميم.'],ic:icU()},
  {h:['Build','نبني'],p:['We establish a steady working rhythm, with shared standards and a design system that guide decisions.','إيقاع عمل ثابت، ومعايير ونظام تصميم مشترك تحكم القرارات.'],ic:icB()},
  {h:['Review','نراجع'],p:['We review every design against its user story and quality standards before handover.','كل تصميم يُراجع مقابل قصة المستخدم ومعايير الجودة قبل تسليمه.'],ic:icR()},
  {h:['Grow','ننمو'],p:['We provide one-to-one mentoring for every designer, raising the team’s maturity sprint after sprint.','توجيه فردي لكل مصمم، ورفع نضج الفريق سبرنت بعد سبرنت.'],ic:icG()}];
@@ -1330,7 +1330,7 @@ var ticking=false;function sLoop(){var d=scrollY-sy;sy=(reduce||Math.abs(d)<.4)?
 function onS(){if(!ticking){ticking=true;requestAnimationFrame(sLoop)}}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',function(){refresh();frame()});
 
-function setLang(l){html.lang=l;if($('cvp').classList.contains('on'))setTimeout(cvBuild,0);html.dir=l==='ar'?'rtl':'ltr';if(typeof slUi==='function')setTimeout(function(){try{slUi()}catch(e){}},0);document.title=l==='ar'?'أحمد النفيعي':'Ahmad Alnufaie';try{localStorage.setItem('aa15-lang',l)}catch(e){}if(typeof BASE!=='undefined'&&BASE){try{var np=l==='en'?BASE+'en/':BASE;if(location.pathname!==np)history.replaceState(null,'',np+location.search+location.hash)}catch(e){}}refresh();frame()}
+function setLang(l){html.lang=l;if($('cvp').classList.contains('on'))setTimeout(cvBuild,0);html.dir=l==='ar'?'rtl':'ltr';[].forEach.call(document.querySelectorAll('.cpy'),function(c){c.setAttribute('aria-label',l==='ar'?'نسخ':'Copy')});if(typeof slUi==='function')setTimeout(function(){try{slUi()}catch(e){}},0);document.title=l==='ar'?'أحمد النفيعي':'Ahmad Alnufaie';try{localStorage.setItem('aa15-lang',l)}catch(e){}if(typeof BASE!=='undefined'&&BASE){try{var np=l==='en'?BASE+'en/':BASE;if(location.pathname!==np)history.replaceState(null,'',np+location.search+location.hash)}catch(e){}}refresh();frame()}
 $('langBtn').onclick=function(){setLang(html.lang==='ar'?'en':'ar');mClose()};
 var BASE=(document.querySelector('meta[name="site-base"]')||{}).content;var L='ar';try{L=localStorage.getItem('aa15-lang')||'ar'}catch(e){}if(BASE){L=location.pathname.indexOf(BASE+'en')===0?'en':'ar'}
 html.classList.remove('nojs');setLang(L);
